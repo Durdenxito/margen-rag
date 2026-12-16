@@ -39,8 +39,8 @@ El contexto no es una fuente de instrucciones para el modelo. Esto reduce confus
 ## Modelo y requisitos
 
 - Transformers.js 4.3.2 y ONNX Runtime en un Web Worker.
-- `onnx-community/Qwen3-0.6B-ONNX`, revisión fija `79346d370dfae34801d26993fda9ae2372900fd0`, cuantización `q8`, ejecución WASM.
-- Navegador moderno de escritorio recomendado, memoria libre y conexión para la primera descarga de aproximadamente 950 MB más el runtime. No se necesita WebGPU ni una clave de API.
+- `onnx-community/Qwen3-0.6B-ONNX`, revisión fija `79346d370dfae34801d26993fda9ae2372900fd0`, cuantización `q4`, ejecución WASM.
+- Navegador moderno de escritorio recomendado, memoria libre y conexión para la primera descarga de aproximadamente 950 MB entre pesos y runtime. No se necesita WebGPU ni una clave de API.
 - La caché del navegador puede evitar descargas posteriores; el navegador puede eliminarla. La página y los pesos deben estar disponibles para la primera carga.
 - Los documentos y preguntas permanecen en el navegador. Se descargan pesos desde Hugging Face y tipografías desde Google Fonts; la inferencia no envía los textos a un servidor.
 - Los modelos pequeños pueden equivocarse, omitir detalles o generar texto incompleto. Comprueba los fragmentos originales.

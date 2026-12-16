@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163d33">
+  <meta name="description" content="Margen: pregunta a tus documentos y consulta los fragmentos que fundamentan la respuesta. RAG en tu navegador.">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <title>Margen — mesa de lectura</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><svg width="29" height="32" viewBox="0 0 29 32" fill="none" aria-hidden="true"><path d="M3 3h9v26H3zM17 3h9v17h-9z" fill="currentColor"/><path d="M17 24h9v5h-9z" fill="#bcc5a4"/></svg>margen<span>mesa de lectura</span></div>
+    <div class="header-note">Tus documentos. Su contexto.</div>
+  </header>
+  <main class="workspace">
+    <aside class="library-panel" aria-label="Biblioteca">
+      <div class="panel-heading"><h1>Biblioteca</h1><span id="document-count" class="count"></span></div>
+      <p class="library-description">Manual de Estación<span>Colección de ejemplo · espacio de trabajo</span></p>
+      <div id="document-list" class="document-list"></div>
+      <label class="upload" for="upload"><span aria-hidden="true">＋</span> Añadir documentos<input id="upload" type="file" accept=".txt,.md,text/plain,text/markdown" multiple></label>
+      <p class="file-note">TXT o Markdown · hasta 200 KB por archivo</p>
+      <div class="library-tools"><button id="export" class="text-button">Exportar biblioteca</button><label class="text-button import-label" for="import">Importar copia<input id="import" type="file" accept=".json,application/json"></label></div>
+      <p id="storage-status" class="storage-note">Guardado en este navegador</p>
+      <div class="model-card"><div class="model-card-heading"><span class="model-symbol" aria-hidden="true">✳</span><strong>Motor de respuesta</strong></div><p>Activa el modelo una vez para generar respuestas a partir de tus lecturas.</p><button id="load-model" class="secondary">Activar modelo · ≈ 500 MB</button><p id="model-status" role="status">Se descarga desde Hugging Face y se guarda en caché.</p><progress id="model-progress" hidden max="100" value="0" aria-label="Descarga del modelo"></progress></div>
+    </aside>
+    <section class="reading-desk" aria-label="Consulta">
+      <div class="desk-heading"><span class="eyebrow">CONSULTA DOCUMENTAL</span><span id="passage-count" class="passage-count"></span></div>
+      <div class="intro"><h2>Encuentra el dato.<br><em>Conserva el contexto.</em></h2><p>Haz una pregunta a tu biblioteca.<br>La respuesta empieza por lo que está escrito.</p></div>
+      <div class="suggestions" aria-label="Preguntas de ejemplo"><button>¿Hasta cuándo puedo cancelar una reserva?</button><button>¿A qué hora abre los sábados?</button><button>¿Puedo sacar equipos del edificio?</button></div>
+      <form id="query-form"><label for="question">Tu pregunta</label><div class="question-box"><textarea id="question" rows="2" maxlength="600" required placeholder="Por ejemplo: ¿cuánto tiempo conservan los objetos perdidos?"></textarea><button type="submit" id="ask" class="primary">Consultar</button></div><div class="form-bottom"><span id="query-status" role="status">Busca fragmentos incluso antes de activar el modelo.</span><button id="cancel" type="button" class="text-button" hidden>Detener</button></div></form>
+      <section id="answer-section" class="answer-card" hidden aria-labelledby="answer-title"><div class="answer-heading"><h3 id="answer-title">Respuesta</h3><span id="answer-kind" class="tag"></span></div><p id="answer" aria-live="polite"></p><p id="generation-note" class="answer-note">La generación puede cometer errores. Comprueba las fuentes recuperadas.</p><button id="download-answer" class="text-button" hidden>Descargar consulta</button></section>
+      <section id="evidence-section" class="evidence" hidden aria-labelledby="evidence-title"><div class="evidence-heading"><h3 id="evidence-title">Fragmentos recuperados</h3><span id="retrieval-time"></span></div><div id="matches"></div></section>
+      <div id="empty-desk" class="empty-desk"><div class="paper-stack" aria-hidden="true"><div></div><div></div><div><span></span><span></span><span></span></div></div><p>Una respuesta se entiende mejor<br>cuando puedes volver a la fuente.</p></div>
+    </section>
+  </main>
+  <dialog id="document-dialog"><div class="dialog-heading"><span class="eyebrow">DOCUMENTO</span><button id="close-document" class="text-button">Cerrar</button></div><h2 id="document-title"></h2><p id="document-origin"></p><div id="document-text"></div><button id="delete-document" class="danger">Eliminar documento</button></dialog>
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

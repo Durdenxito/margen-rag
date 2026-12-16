@@ -1,0 +1,22 @@
+{
+  "name": "margen-rag",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1 --port 4220",
+    "test": "node --experimental-strip-types --test tests/retrieval.test.ts",
+    "test:browser": "playwright test",
+    "test:model": "node scripts/verify-model.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  }
+}
